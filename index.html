@@ -12,6 +12,15 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Horarios" />
     <title>Horarios laborales</title>
+    <script>
+      // Pone el tema elegido antes de dibujar, para que no parpadee en blanco
+      try {
+        var t = localStorage.getItem('horarios-tema') || 'claro'
+        if (t === 'oscuro' || (t === 'sistema' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.dataset.tema = 'oscuro'
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

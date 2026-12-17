@@ -4,6 +4,8 @@ import { diasDelMes, diaCorto, diaYNumero } from '../lib/fechas.js'
 import { NavMes, MensajeError } from '../componentes/Comunes.jsx'
 import { nombreDe, quien, textoDeuda, TEXTO_COMPENSACION, formatoPlata, CLASE_TURNO } from '../textos.js'
 import { useAccion } from '../errores.js'
+import { Segmentado } from '../componentes/Comunes.jsx'
+import { leerTema, guardarTema } from '../tema.js'
 
 export default function Saldo({ app }) {
   const { ctx, yo } = app
@@ -44,6 +46,8 @@ export default function Saldo({ app }) {
       <Feriados app={app} />
 
       {app.backend.cambiarContrasena && <CambiarContrasena app={app} />}
+
+      <Apariencia />
 
       <button className="boton boton-claro boton-salir" onClick={() => app.backend.salir()}>
         {app.backend.modo === 'demo' ? 'Cambiar de persona' : 'Cerrar sesión'}
@@ -257,5 +261,28 @@ function CambiarContrasena({ app }) {
         <button className="boton boton-claro" disabled={ocupado}>{ocupado ? 'Guardando…' : 'Guardar contraseña'}</button>
       </form>
     </details>
+  )
+}
+
+function Apariencia() {
+  const [tema, setTema] = useState(leerTema)
+  const cambiar = (t) => {
+    setTema(t)
+    guardarTema(t)
+  }
+  return (
+    <section className="apariencia">
+      <h2 className="subtitulo">Apariencia</h2>
+      <Segmentado
+        etiqueta="Tema de la app"
+        valor={tema}
+        cambiar={cambiar}
+        opciones={[
+          { valor: 'claro', texto: 'Claro' },
+          { valor: 'oscuro', texto: 'Oscuro' },
+          { valor: 'sistema', texto: 'Como el celular' },
+        ]}
+      />
+    </section>
   )
 }

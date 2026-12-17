@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/figtree'
 import './estilos.css'
 import App from './App.jsx'
+import { aplicarTema } from './tema.js'
+
+aplicarTema()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
